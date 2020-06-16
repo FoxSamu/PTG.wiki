@@ -109,6 +109,49 @@ new InverseFractalPerlin3D( seed, scale, octaveCount );
 new InverseFractalPerlin3D( seed, scaleX, scaleY, scaleZ, octaveCount );
 ```
 
+# Included noise generators
+Below a list of all included noise generators with an example image. All examples are generated with 2D noise generators and seed `616249123`.
+
+## Perlin noise
+Noise as specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.Perlin2D` and `net.rgsw.noise.perlin.Perlin3D`.
+
+![Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/perlin.png)
+
+## OpenSimplex noise
+Noise as specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.OpenSimplex2D` and `net.rgsw.noise.opensimplex.OpenSimplex3D`.
+
+![OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/opensimplex.png)
+
+## Fractal Perlin noise
+Fractal noise based on noise specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.FractalPerlin2D` and `net.rgsw.noise.perlin.FractalPerlin3D`.
+
+![Fractal Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/fractalperlin.png)
+
+## Fractal OpenSimplex noise
+Fractal noise based on noise specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.FractalOpenSimplex2D` and `net.rgsw.noise.opensimplex.FractalOpenSimplex3D`.
+
+![Fractal OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/fractalopensimplex.png)
+
+## Inverse-fractal Perlin noise
+Inverse-fractal noise based on noise specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.InverseFractalPerlin2D` and `net.rgsw.noise.perlin.InverseFractalPerlin3D`.
+
+![Inverse-fractal Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/inversefractalperlin.png)
+
+## Inverse-fractal OpenSimplex noise
+Inverse-fractal noise based on noise specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.InverseFractalOpenSimplex2D` and `net.rgsw.noise.opensimplex.InverseFractalOpenSimplex3D`.
+
+![Inverse-fractal OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/inversefractalopensimplex.png)
+
+## Repetitive Perlin noise (experimental)
+A repeating Perlin noise variant specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.ReptetitivePerlin2D` and `net.rgsw.noise.perlin.ReptetitivePerlin3D`.
+
+![Repetitive Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/repetitiveperlin.png)
+
+## Random noise
+Noise that generates random values for each grid cell. Provided by `net.rgsw.noise.Noise2D.random` and `net.rgsw.noise.Noise3D.random`.
+
+![Random Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/random.png)
+
 ---
 #### Small note on OpenSimplex noise
 The OpenSimplex noise implementation is a modified version of the Java implementation by Kurt Spencer. See this Gist: https://gist.github.com/KdotJPG/b1270127455a94ac5d19. The modified version falls under the same license as the rest of the library.
