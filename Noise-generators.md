@@ -152,6 +152,22 @@ Noise that generates random values for each grid cell. Provided by `net.rgsw.noi
 
 ![Random Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/random.png)
 
+## Region noise
+Noise that generates by means of `Region`s (other part of the library). Provided by `net.rgsw.noise.Noise2D.region`. Only available in 2D as the fractal-region system is only available for 2D.
+
+![Region Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/region.png)
+
+The example's generator was created by:
+```java
+RegionContext<?> ctx = new CachingRegionContext( 25, 55122121599L );
+Region reg = ctx.randomF( - 1, 1, 3417L )
+                .zoomFuzzy( 2 )
+                .zoom( 3 )
+                .smooth()
+                .buildRegion();
+Noise2D.region( reg );
+```
+
 ---
 #### Small note on OpenSimplex noise
 The OpenSimplex noise implementation is a modified version of the Java implementation by Kurt Spencer. See this Gist: https://gist.github.com/KdotJPG/b1270127455a94ac5d19. The modified version falls under the same license as the rest of the library.
