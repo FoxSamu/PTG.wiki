@@ -78,33 +78,140 @@ RegionBuilder<?, ?> builderB = ctx.extend( factory );
 
 Note that both builders build upon the _exact same_ pattern: they have the same seed since the factory is just roughly duplicated. To create the same procedure but with different seeds, you will have to make the same procedure twice.
 
-# Layer types
-Below is a list of built-in layer types.
+## Floating points
+The whole fractal region generator is based on integers, but nonetheless supports floats. Floats are handled by directly encoding their binary representation into the bits of an int. Since Java provides native support for converting float bits to int bits and vice versa (`Float.floatToRawIntBits(float)` and `Float.intBitsToFloat(int)`), floating points can be handled by the generator. The library provides general support for handling float values.
 
-## Generator layers (`GeneratorLayer`)
-Layers that generate values from scratch.
+# Layer types
+Below is a list of built-in layer types. In all cases `context` is a certain `RegionContext` instance and `builder` a certain `RegionBuilder` instance.
+
+## Generator layers
+Layers that generate values from scratch.<br>
+Use these layers with `context.generate`.
+
+---
+
+### `GeneratorLayer`
+The base of all generator layers. For custom `int` noise generation, implement this interface.
+
+---
+
+### `FloatGeneratorLayer`
+The base of `float` generator layers. For custom `float` noise generation, implement this interface.
+
+---
 
 ### `StaticValueLayer`
 A layer that generates the same value for all coordinates.<br>Shortcuts:
-- `context.value(value)`
-- `context.valueF(value)`
+- `context.value(value)` generates the given `int` `value`
+- `context.valueF(value)` generates the given `float` `value`, converted to `int` using `Float.floatToRawIntBits`.
 
-Example (`value`):<br>
+Example (`value`, pixel size 8):<br>
 ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/static.png)
 
-### `RandomLayer`
-A layer that generates random values.<br>Shortcuts:
-- `context.random(min, max)`
-- `context.randomF(min, max)`
-- `context.random(function)`
-- `context.randomF(function)`
-- `context.pick(values...)`
-- `context.pickF(values...)`
+---
 
-Example (`pick`):<br>
+### `RandomLayer`
+A layer that generates random `int` values.<br>Shortcuts:
+- `context.random(min, max)` generates values between `min` and `max` (inclusive)
+- `context.random(function)` generates values by giving a random number generator to a `function` and letting the function choose
+- `context.pick(values...)` generates values by picking from the list of `values`
+- `context.binary(oneChance)` generates the value `1` with a given `oneChance` and otherwise `0`
+
+Example (`pick(RED, GREEN, BLUE, YELLOW)`, pixel size 8):<br>
 ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/random.png)
 
-Example (`randomF`):<br>
+---
+
+### `FloatRandomLayer`
+A layer that generates random `float` values, packed with `Float.floatToRawIntBits`.<br>Shortcuts:
+- `context.randomF(min, max)` generates `float` values between `min` and `max` (inclusive)
+- `context.randomF(function)` generates `float` values by giving a random number generator to a `function` and letting the function choose
+- `context.pickF(values...)` generates `float` values by picking from the list of `values`
+
+Example (`randomF(0, 1)`, pixel size 8):<br>
 ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/float_random.png)
 
-> TODO: list all
+---
+
+### `NoiseLayer`
+A layer that generates noise from a `Noise2D` instance. The generated `double` values are converted to `float` by casting, and then converted to `int` using `Float.floatToRawIntBits`.<br>Shortcuts:
+- `context.noise(noise)` generates `float` values using the given `Noise2D` `noise` generator, without transforming coordinates.
+
+Example (`noise(fractalOpenSimplex2d)`, pixel size 8):<br>
+![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/noise.png)
+
+Example (`noise(fractalOpenSimplex2d)` `zoom(2)`, pixel size 1):<br>
+![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/noise_small.png)
+
+---
+
+## Transformer layers
+Layers that transform values of other layers, or generate new values based on another layer.<br>
+Use these layers with `builder.transform`.
+
+---
+
+### `TransformerLayer`
+The base of all transformer layers. For custom `int`-based transformation, implement this interface.
+
+---
+
+### `FloatTransformerLayer`
+The base of `float` transformer layers. For custom `float`-based transformation, implement this interface.
+
+---
+
+### `FilterTransformerLayer`
+The base of transformer layers that take in an `int` value and a `RegionRNG` and return an `int` value, without transforming coordinates. For simple, random `int` transformations, implement this interface.
+
+---
+
+### `FloatFilterTransformerLayer`
+The base of transformer layers that take in a `float` value and a `RegionRNG` and return a `float` value, without transforming coordinates. For simple, random `float` transformations, implement this interface.
+
+---
+
+### `ArithmeticTransformerLayer`
+The base of transformer layers that apply predictable arithmetic upon an `int` value, without transforming coordinates. For simple `int`-arithmetic calculations, implement this interface. Designed to be implemented as a lambda.<br>Shortcuts:
+- `builder.arithmetic(layer)` directly delegates to `builder.transform(layer)`, but takes an `ArithmeticTransformerLayer` just for code clarity when using lambdas (no need for casting).
+
+---
+
+### `FloatArithmeticTransformerLayer`
+The base of transformer layers that apply predictable arithmetic upon a `float` value, without transforming coordinates. For simple `float`-arithmetic calculations, implement this interface. Designed to be implemented as a lambda.<br>Shortcuts:
+- `builder.arithmeticF(layer)` directly delegates to `builder.transform(layer)`, but takes a `FloatArithmeticTransformerLayer` just for code clarity when using lambdas (no need for casting).
+
+---
+
+### `CastleTransformerLayer`
+The base of transformer layers that take in the value at a coordinate, and the values of horizontal and vertical neighbors (the directions a chess castle may be moved in, hence the name). They return a value computed from those input values. At a given coordinate, it takes the following values (`c` is the input coordinate, `*` are the neighbors):
+```
+  *
+* c *
+  *
+```
+This layer is currently only available for `int` values. For float values, convert using `Float.intBitsToFloat` and `Float.floatToRawIntBits`.
+
+---
+
+### `BisshopTransformerLayer`
+The base of transformer layers that take in the value at a coordinate, and the values of diagonal neighbors (the direction a chess bisshop may be moved in, hence the name). They return a value computed from those input values. At a given coordinate, it takes the following values (`c` is the input coordinate, `*` are the neighbors):
+```
+*   *
+  c
+*   *
+```
+This layer is currently only available for `int` values. For float values, convert using `Float.intBitsToFloat` and `Float.floatToRawIntBits`.
+
+---
+
+### `EdgeTransformerLayer`
+The base of transformer layers that generate edges between regions. At a given coordinate, it does the following:
+1. For each horizontal or vertical neighbor, it checks whether it will generate an edge using `isEdge(rng, center, neighbor)`.
+2. When it finds that one of the neighbors wants to generate an edge, it calls `getEdge(rng, center, neighbor)` to compute the edge value that should be generated. This is added to a list (represented by `int[4] edges` and `int count` for performance).
+3. It will then pass the generated list of collected edges to `mixEdges`, which determines which edge value is chosen once multiple edge values were generated. The default implementation chooses this randomly.
+
+---
+
+### `ZoomLayer`
+TODO
