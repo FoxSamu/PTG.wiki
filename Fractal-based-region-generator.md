@@ -205,13 +205,200 @@ This layer is currently only available for `int` values. For float values, conve
 
 ---
 
-### `EdgeTransformerLayer`
-The base of transformer layers that generate edges between regions. At a given coordinate, it does the following:
+### `EdgeLayer`
+An abstract transformer layer that generates edges between regions. At a given coordinate, it does the following:
 1. For each horizontal or vertical neighbor, it checks whether it will generate an edge using `isEdge(rng, center, neighbor)`.
 2. When it finds that one of the neighbors wants to generate an edge, it calls `getEdge(rng, center, neighbor)` to compute the edge value that should be generated. This is added to a list (represented by `int[4] edges` and `int count` for performance).
 3. It will then pass the generated list of collected edges to `mixEdges`, which determines which edge value is chosen once multiple edge values were generated. The default implementation chooses this randomly.
 
 ---
 
+### `MagnifyingLayer`
+An abstract transformer layer that "zooms in" on the layer below, making it two times larger:
+```
+Original grid         Zoomed grid
++ + +                 + . + . + .
++ + +                 . . . . . .
++ + +                 + . + . + .
+                      . . . . . .
+                      + . + . + .
+                      . . . . . .
+```
+The values in between (`.`) are computed from some kind of interpolation, which usually involves randomness. This interpolation differs per magnifying layer type. Magnifying layers are especially useful as they create the base for generating region shapes.
+
+When zooming, it computes values according to the following scheme:
+```
+Original grid         Zoomed grid
+1 2 3                 1 - 2 - 3
+4 5 6                 | X | X |
+7 8 9                 4 - 5 - 6
+                      | X | X |
+                      7 - 8 - 9
+```
+- When landing on a number (x and z are even), it directly returns the value at the corresponding coordinates in the original grid (`x >> 1`, `z >> 1`).
+- When landing on a horizontal line (z is even, x is odd), it takes the original coordinates left and right, and interpolates the two corresponding values using `interpolate(rng, a, b)`.
+- When landing on a vertical line (x is even, z is odd), it takes the original coordinates up and down, and interpolates the two corresponding values using `interpolate(rng, a, b)`.
+- When landing on an `X` (x and z are odd), it takes the original coordinates in all diagonal directions, and interpolates the four corresponding values using `interpolate(rng, v00, v01, v10, v11)`.
+
+---
+
 ### `ZoomLayer`
+A magnifying layer that interpolates by random picking, while considering region smoothness. Chooses randomly when interpolating two values. When interpolating four values, it considers the following scheme, where each different number means a different value:
+```
+Output 1:
+1   1
+  .
+1   1
+
+Output 1:
+1   2     1   1     1   1     2   1
+  .         .         .         .
+1   1     1   2     2   1     1   1
+
+Output 1:
+1   1     1   2     2   1     2   3     1   3     3   1
+  .         .         .         .         .         .
+2   3     1   3     3   1     1   1     2   1     1   2
+
+Output 1 or 2 randomly:
+1   1     1   2     1   2
+  .         .         .
+2   2     1   2     2   1
+
+Output 1, 2, 3 or 4 randomly:
+1   2
+  .
+3   4
+```
+
+Shortcuts:
+- `builder.zoom()` applies a `ZoomLayer` one time
+- `builder.zoom(x)` applies a `ZoomLayer` `x` times
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `zoom()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_after.png) |
+| `zoom()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_small_after.png) |
+
+---
+
+### `FuzzyZoomLayer`
+A magnifying layer that interpolates by random picking, without considering region smoothness. Chooses randomly when interpolating two values. Also chooses completely randomly when interpolating four values.<br>Shortcuts:
+- `builder.zoomFuzzy()` applies a `FuzzyZoomLayer` one time
+- `builder.zoomFuzzy(x)` applies a `FuzzyZoomLayer` `x` times
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `zoomFuzzy()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_after.png) |
+| `zoomFuzzy()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_small_after.png) |
+
+---
+
+### `InterpolateZoomLayer`
+A magnifying layer that interpolates by taking the average of the input `int` values (linear interpolating).<br>Shortcuts:
+- `builder.zoomInterp()` applies an `InterpolateZoomLayer` one time
+- `builder.zoomInterp(x)` applies an `InterpolateZoomLayer` `x` times
+
+---
+
+### `FloatInterpolateZoomLayer`
+A magnifying layer that interpolates by taking the average of the input `float` values (linear interpolating).<br>Shortcuts:
+- `builder.zoomInterpF()` applies a `FloatInterpolateZoomLayer` one time
+- `builder.zoomInterpF(x)` applies a `FloatInterpolateZoomLayer` `x` times
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `zoomInterpF()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_after.png) |
+| `zoomInterpF()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_small_after.png) |
+
+---
+
+### `CellZoomLayer`
+A magnifying layer that interpolates by always taking the value at the coordinate nearest to negative infinity.<br>Shortcuts:
+- `builder.zoomCell()` applies a `CellZoomLayer` one time
+- `builder.zoomCell(x)` applies a `CellZoomLayer` `x` times
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `zoomCell()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_after.png) |
+| `zoomCell()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_small_after.png) |
+
+---
+
+### `VoronoiZoomLayer`
+A transformer layer that magnifies four times (unlike `MagnifyingLayer`s) using Voronoi noise.<br>Shortcuts:
+- `builder.zoomVoronoi()` applies a `VoronoiZoomLayer` one time
+- `builder.zoomVoronoi(x)` applies a `VoronoiZoomLayer` `x` times
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `zoomVoronoi()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_after.png) |
+| `zoomVoronoi()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_small_after.png) |
+
+---
+
+### `PackFloatLayer`
+A filter transformer layer that packs a range of `float` values into `int`s by clamping and interpolating them (for example, the float range 0-1 into 0-1024):
+
+```
+float t = ( clamp( floatValue, min, max ) - min ) / ( max - min );  // min = least float value, max = most float value
+return floor( t * ( precision - 1 ) );                              // precision = integer range (precision to keep)
+```
+
+Shortcuts:
+- `builder.packFP(precision)` packs the float range 0-1 with the given `precision`
+- `builder.packFP(precision, min, max)` packs the float range `min`-`max` with the given precision
+
+---
+
+### `UnpackFloatLayer`
+A filter transformer layer that unpacks `int` into a `float` value range by interpolating (for example, the values 0-1024 into float range 0-1).
+
+```
+float t = value / (float) ( precision - 1 );  // precision = integer range (precision kept)
+return t * ( max - min ) + min;               // min = least float value, max = most float value
+```
+
+Shortcuts:
+- `builder.unpackFP(precision)` unpacks to the float range 0-1 from the given `precision`
+- `builder.unpackFP(precision, min, max)` unpacks to the float range `min`-`max` from the given precision
+
+---
+
+### `SmoothingLayer`
+A castle transformer layer that smooths region boundaries by changing the center value if many neighbors have an equal value. It then returns that value instead of the center value.<br>Shortcuts:
+- `builder.smooth()` applies a `SmoothingLayer`
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `smooth()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_after.png) |
+| `smooth()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_after.png) |
+
+### `ReplaceLayer`
+A filter transformer layer that replaces specifically selected values with a single value.<br>Shortcuts:
+- `builder.replace(selector, value)` applies a `SmoothingLayer` replacing values selected by the `selector` by the new `value`
+- `builder.replace(old, value)` applies a `SmoothingLayer` replacing `old` values with new `value`s
+- `builder.replaceF(selector, value)` applies a `SmoothingLayer` replacing values selected by the `selector` by the new `value` (`float` version)
+- `builder.replaceF(old, value)` applies a `SmoothingLayer` replacing `old` values with new `value`s (`float` version)
+
+Example:
+|     | Before | After |
+| --- | ------ | ----- |
+| `replace(GREEN, CYAN)`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_after.png) |
+
+---
+
+## Merger layers
+Layers that combine two other layers, or generate new values based on them.<br>
+Use these layers with `builder.merge`.
+
+---
+
+### `MergerLayer`
 TODO
