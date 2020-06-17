@@ -345,7 +345,7 @@ Example:
 ### `PackFloatLayer`
 A filter transformer layer that packs a range of `float` values into `int`s by clamping and interpolating them (for example, the float range 0-1 into 0-1024):
 
-```
+```java
 float t = ( clamp( floatValue, min, max ) - min ) / ( max - min );  // min = least float value, max = most float value
 return floor( t * ( precision - 1 ) );                              // precision = integer range (precision to keep)
 ```
@@ -359,7 +359,7 @@ Shortcuts:
 ### `UnpackFloatLayer`
 A filter transformer layer that unpacks `int` into a `float` value range by interpolating (for example, the values 0-1024 into float range 0-1).
 
-```
+```java
 float t = value / (float) ( precision - 1 );  // precision = integer range (precision kept)
 return t * ( max - min ) + min;               // min = least float value, max = most float value
 ```
