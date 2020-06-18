@@ -382,10 +382,10 @@ Example:
 
 ### `ReplaceLayer`
 A filter transformer layer that replaces specifically selected values with a single value.<br>Shortcuts:
-- `builder.replace(selector, value)` applies a `SmoothingLayer` replacing values selected by the `selector` by the new `value`
-- `builder.replace(old, value)` applies a `SmoothingLayer` replacing `old` values with new `value`s
-- `builder.replaceF(selector, value)` applies a `SmoothingLayer` replacing values selected by the `selector` by the new `value` (`float` version)
-- `builder.replaceF(old, value)` applies a `SmoothingLayer` replacing `old` values with new `value`s (`float` version)
+- `builder.replace(selector, value)` applies a `ReplaceLayer` replacing values selected by the `selector` by the new `value`
+- `builder.replace(old, value)` applies a `ReplaceLayer` replacing `old` values with new `value`s
+- `builder.replaceF(selector, value)` applies a `ReplaceLayer` replacing values selected by the `selector` by the new `value` (`float` version)
+- `builder.replaceF(old, value)` applies a `ReplaceLayer` replacing `old` values with new `value`s (`float` version)
 
 Example:
 |     | Before | After |
@@ -401,4 +401,47 @@ Use these layers with `builder.merge`.
 ---
 
 ### `MergerLayer`
-TODO
+The base of all merger layers. For custom `int`-based merging, implement this interface.
+
+---
+
+### `FloatMergerLayer`
+The base of `float`-based merger layers. For custom `float`-based merging, implement this interface.
+
+---
+
+### `FilterMergersLayer`
+The base of merger layers that take in two `int` values (one from each lower layer) and a `RegionRNG` and return another `int` value, without transforming coordinates. For simple, random `int` mergers, implement this interface.
+
+---
+
+### `FloatFilterMergerLayer`
+The base of merger layers that take in two `float` values (one from each lower layer) and a `RegionRNG` and return another `float` value, without transforming coordinates. For simple, random `float` mergers, implement this interface.
+
+---
+
+### `ArithmeticMergerLayer`
+The base of merger layers that apply predictable arithmetic upon two `int` values, without transforming coordinates. For simple `int`-arithmetic calculations, implement this interface. Designed to be implemented as a lambda.<br>Shortcuts:
+- `builder.arithmetic(layer, otherFactory)` directly delegates to `builder.merge(layer, otherFactory)`, but takes an `ArithmeticMergerLayer` just for code clarity when using lambdas (no need for casting).
+
+---
+
+### `FloatArithmeticMergerLayer`
+The base of merger layers that apply predictable arithmetic upon two `float` values, without transforming coordinates. For simple `float`-arithmetic calculations, implement this interface. Designed to be implemented as a lambda.<br>Shortcuts:
+- `builder.arithmeticF(layer, otherFactory)` directly delegates to `builder.merge(layer, otherFactory)`, but takes a `FloatArithmeticMergerLayer` just for code clarity when using lambdas (no need for casting).
+
+---
+
+### `ReplaceMergeLayer`
+A filter merger layer that replaces specifically selected values in one layer with the value of the other layer.<br>Shortcuts:
+- `builder.replace(selector, otherFactory)` applies a `ReplaceMergeLayer` replacing values selected by the `selector` with new values of the other layer
+- `builder.replace(old, otherFactory)` applies a `ReplaceMergeLayer` replacing `old` values with new values of the other layer
+- `builder.replaceF(selector, otherFactory)` applies a `ReplaceMergeLayer` replacing values selected by the `selector` with new values of the other layer (`float` version)
+- `builder.replaceF(old, otherFactory)` applies a `ReplaceMergeLayer` replacing `old` values with new values of the other layer (`float` version)
+
+Example:
+|     | Before 1 | Before 2 | After |
+| --- | -------- | -------- | ----- |
+| `replace(GREEN, otherFactory)`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_before1.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_before2.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_after.png) |
+
+---
