@@ -380,6 +380,8 @@ Example:
 | `smooth()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_after.png) |
 | `smooth()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_after.png) |
 
+---
+
 ### `ReplaceLayer`
 A filter transformer layer that replaces specifically selected values with a single value.<br>Shortcuts:
 - `builder.replace(selector, value)` applies a `ReplaceLayer` replacing values selected by the `selector` by the new `value`
