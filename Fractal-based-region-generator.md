@@ -1,4 +1,4 @@
-The `region` package contains an implementation of a fractal-based region generator. Such a generator generates regions with random shapes, considering a certain procedure. A common use is the use in biome generation, as a replacement for voronoi noise.
+The `region` package contains an implementation of a fractal-based region generator. Such a generator generates regions with random shapes, considering a certain procedure. A common use is the use in biome generation, where it can generate more random and smooth shapes.
 
 The fractal-based region generator is set up with a procedure, which is a tree of several layers. Each layer has a specific task, which is either generating new values, transforming the values from a parent layer or merging the values of two layers. The most common layers are zoom layers, which scale the output of another layer with some function, usually by random picking.
 
