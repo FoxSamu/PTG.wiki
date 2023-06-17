@@ -1,7 +1,7 @@
 The noise generator part of the Noise library introduces a couple of fast noise generators including Perlin and Open Simplex noise, and a couple of utilities and interfaces to modify the output of these generators or to create new noise types.
 
 # Usage
-There are two root interfaces, `net.rgsw.ptg.noise.Noise2D` and `net.rgsw.ptg.noise.Noise3D`, for 2D and 3D noise respectively. Both interfaces are functional interfaces, and provide several default and static methods for transforming and modifying the generated noise values. All built in noise generators implement one of these interfaces: all 2D noise generators implement `Noise2D` and all 3D noise generators implement `Noise3D`. The main contract of all noise generators is therefore:
+There are two root interfaces, `Noise2D` and `Noise3D`, for 2D and 3D noise respectively. Both interfaces are functional interfaces, and provide several default and static methods for transforming and modifying the generated noise values. All built in noise generators implement one of these interfaces: all 2D noise generators implement `Noise2D` and all 3D noise generators implement `Noise3D`. The main contract of all noise generators is therefore:
 
 ```java
 // For 2D:
@@ -11,7 +11,7 @@ double generate( double x, double y );
 double generate( double x, double y, double z );
 ```
 
-Creating a noise generator is as simple as picking the noise function you need and create a new instance using one of its constructors. In this example we'll be using `net.rgsw.ptg.noise.perlin.Perlin3D`, but note that functionality is effectively the same on all other noise generators.
+Creating a noise generator is as simple as picking the noise function you need and create a new instance using one of its constructors. In this example we'll be using `Perlin3D`, but note that functionality is effectively the same on all other noise generators.
 
 ```java
 Perlin3D perlin = new Perlin3D( seed ); // Seed can be any random integer.
@@ -110,52 +110,62 @@ new InverseFractalPerlin3D( seed, scaleX, scaleY, scaleZ, octaveCount );
 ```
 
 # Included noise generators
-Below a list of all included noise generators with an example image. All examples are generated with 2D noise generators and seed `616249123`.
+Below a list of all included noise generators with an example image. All examples are generated with 2D noise generators and seed `617259123`.
 
 ## Perlin noise
-Noise as specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.Perlin2D` and `net.rgsw.noise.perlin.Perlin3D`.
+The original Improved Perlin Noise by Kenneth perlin, which may or may not show grid artifacts. Provided by `dev.runefox.noise.perlin.Perlin2D` and `dev.runefox.noise.perlin.Perlin3D`.
 
-![Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/perlin.png)
+![Perlin Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/perlin.png)
+
+## Simplex noise
+The original Simplex noise by Kenneth Perlin. This noise was patented until 2022, and has been added in 2023 with version 3.0. Provided by `dev.runefox.noise.simplex.Simplex2D` and `dev.runefox.noise.simplex.Simplex3D`.
+
+![Simplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/simplex.png)
 
 ## OpenSimplex noise
-Noise as specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.OpenSimplex2D` and `net.rgsw.noise.opensimplex.OpenSimplex3D`.
+The open source alternative to Simplex noise by Kurt Spencer, working in a similar fashion but it isn't as fast. Provided by `dev.runefox.noise.opensimplex.OpenSimplex2D` and `dev.runefox.noise.opensimplex.OpenSimplex3D`.
 
-![OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/opensimplex.png)
+![OpenSimplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/opensimplex.png)
 
 ## Fractal Perlin noise
-Fractal noise based on noise specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.FractalPerlin2D` and `net.rgsw.noise.perlin.FractalPerlin3D`.
+Fractal noise based on the original Improved Perlin Noise by Kenneth perlin, which may or may not show grid artifacts. Provided by `dev.runefox.noise.perlin.FractalPerlin2D` and `dev.runefox.noise.perlin.FractalPerlin3D`.
 
-![Fractal Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/fractalperlin.png)
+![Fractal Perlin Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/fractalperlin.png)
+
+## Fractal Simplex noise
+Fractal noise based on the original Simplex noise by Kenneth Perlin. Provided by `dev.runefox.noise.simplex.FractalSimplex2D` and `dev.runefox.noise.simplex.FractalSimplex3D`.
+
+![Fractal Simplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/fractalsimplex.png)
 
 ## Fractal OpenSimplex noise
-Fractal noise based on noise specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.FractalOpenSimplex2D` and `net.rgsw.noise.opensimplex.FractalOpenSimplex3D`.
+Fractal noise based on the open source alternative to Simplex noise by Kurt Spencer. Provided by `dev.runefox.noise.opensimplex.FractalOpenSimplex2D` and `dev.runefox.noise.opensimplex.FractalOpenSimplex3D`.
 
-![Fractal OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/fractalopensimplex.png)
+![Fractal OpenSimplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/fractalopensimplex.png)
 
 ## Inverse-fractal Perlin noise
-Inverse-fractal noise based on noise specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.InverseFractalPerlin2D` and `net.rgsw.noise.perlin.InverseFractalPerlin3D`.
+Inverse-fractal noise based on the original Improved Perlin Noise by Kenneth perlin, which may or may not show grid artifacts. Provided by `dev.runefox.noise.perlin.InverseFractalPerlin2D` and `dev.runefox.noise.perlin.InverseFractalPerlin3D`.
 
-![Inverse-fractal Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/inversefractalperlin.png)
+![Inverse-fractal Perlin Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/inversefractalperlin.png)
+
+## Inverse-fractal Simplex noise
+Inverse-fractal noise based on the original Simplex noise by Kenneth Perlin. Provided by `dev.runefox.noise.simplex.InverseFractalSimplex2D` and `dev.runefox.noise.simplex.InverseFractalSimplex3D`.
+
+![Inverse-fractal Simplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/inversefractalsimplex.png)
 
 ## Inverse-fractal OpenSimplex noise
-Inverse-fractal noise based on noise specified by the OpenSimplex specification. Provided by `net.rgsw.noise.opensimplex.InverseFractalOpenSimplex2D` and `net.rgsw.noise.opensimplex.InverseFractalOpenSimplex3D`.
+Inverse-fractal noise based on the open source alternative to Simplex noise by Kurt Spencer. Provided by `dev.runefox.noise.opensimplex.InverseFractalOpenSimplex2D` and `dev.runefox.noise.opensimplex.InverseFractalOpenSimplex3D`.
 
-![Inverse-fractal OpenSimplex Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/inversefractalopensimplex.png)
-
-## Repetitive Perlin noise (experimental)
-A repeating Perlin noise variant specified by the Improved Perlin Noise specification, which may or may not show grid artifacts. Provided by `net.rgsw.noise.perlin.ReptetitivePerlin2D` and `net.rgsw.noise.perlin.ReptetitivePerlin3D`.
-
-![Repetitive Perlin Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/repetitiveperlin.png)
+![Inverse-fractal OpenSimplex Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/inversefractalopensimplex.png)
 
 ## Random noise
-Noise that generates random values for each grid cell. Provided by `net.rgsw.noise.Noise2D.random` and `net.rgsw.noise.Noise3D.random`.
+Noise that generates random values for each grid cell. Provided by `dev.runefox.noise.Noise2D.random` and `dev.runefox.noise.Noise3D.random`.
 
-![Random Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/random.png)
+![Random Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/random.png)
 
 ## Region noise
-Noise that generates by means of `Region`s (other part of the library). Provided by `net.rgsw.noise.Noise2D.region`. Only available in 2D as the fractal-region system is only available for 2D.
+Noise that generates by means of `Region`s (other part of the library). Provided by `dev.runefox.noise.Noise2D.region`. Only available in 2D as the fractal-region system is only available for 2D.
 
-![Region Noise](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/region.png)
+![Region Noise](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/region.png)
 
 The example's generator was created by:
 ```java
