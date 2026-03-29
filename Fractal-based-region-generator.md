@@ -3,10 +3,10 @@ The `region` package contains an implementation of a fractal-based region genera
 The fractal-based region generator is set up with a procedure, which is a tree of several layers. Each layer has a specific task, which is either generating new values, transforming the values from a parent layer or merging the values of two layers. The most common layers are zoom layers, which scale the output of another layer with some function, usually by random picking.
 
 # Usage
-To create a region generator, you need to obtain a `RegionContext` instance. All layers generate `Region`s using a simple lambda. The context specifies what type of region is used and wraps lambda-regions into these types if necessary. A common and built-in context is the `CachingRegionContext`, which caches generated values for improved performance. You can obtain a `CachingRegionContext` by calling its constructor:
+To create a region generator, you need to obtain a `RegionContext` instance. All layers generate `Region`s using a simple lambda. The context specifies what type of region is used and wraps lambda-regions into these types if necessary. A common and built-in context is the `LazyRegionContext`, which caches generated values for improved performance. You can obtain a `LazyRegionContext` by calling its constructor:
 
 ```java
-CachingRegionContext ctx = new CachingRegionContext( initialCacheSize, seed );
+LazyRegionContextctx = new LazyRegionContext( initialCacheSize, seed );
 ```
 
 The parameter `initialCacheSize` specifies the cache size of the final layer. This is usually the amount of values you want to generate at once. This value becomes larger for underlying layers as they usually generate more values.
