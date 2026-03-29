@@ -106,7 +106,7 @@ A layer that generates the same value for all coordinates.<br>Shortcuts:
 - `context.valueF(value)` generates the given `float` `value`, converted to `int` using `Float.floatToRawIntBits`.
 
 Example (`value`, pixel size 8):<br>
-![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/static.png)
+![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/static.png)
 
 ---
 
@@ -118,7 +118,7 @@ A layer that generates random `int` values.<br>Shortcuts:
 - `context.binary(oneChance)` generates the value `1` with a given `oneChance` and otherwise `0`
 
 Example (`pick(RED, GREEN, BLUE, YELLOW)`, pixel size 8):<br>
-![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/random.png)
+![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/random.png)
 
 ---
 
@@ -129,7 +129,7 @@ A layer that generates random `float` values, packed with `Float.floatToRawIntBi
 - `context.pickF(values...)` generates `float` values by picking from the list of `values`
 
 Example (`randomF(0, 1)`, pixel size 8):<br>
-![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/float_random.png)
+![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/float_random.png)
 
 ---
 
@@ -138,10 +138,10 @@ A layer that generates noise from a `Noise2D` instance. The generated `double` v
 - `context.noise(noise)` generates `float` values using the given `Noise2D` `noise` generator, without transforming coordinates.
 
 Example (`noise(fractalOpenSimplex2d)`, pixel size 8):<br>
-![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/noise.png)
+![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/noise.png)
 
 Example (`noise(fractalOpenSimplex2d)` `zoom(2)`, pixel size 1):<br>
-![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/noise_small.png)
+![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/noise_small.png)
 
 ---
 
@@ -213,8 +213,8 @@ An abstract transformer layer that generates edges between regions. At a given c
 
 ---
 
-### `MagnifyingLayer`
-An abstract transformer layer that "zooms in" on the layer below, making it two times larger:
+### Magnifying layers
+Magnifying layers are layers that "zoom in" on the layer below, making it two times larger:
 ```
 Original grid         Zoomed grid
 + + +                 + . + . + .
@@ -278,8 +278,8 @@ Shortcuts:
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `zoom()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_after.png) |
-| `zoom()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/zoom_small_after.png) |
+| `zoom()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/zoom_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/zoom_after.png) |
+| `zoom()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/zoom_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/zoom_small_after.png) |
 
 ---
 
@@ -291,8 +291,8 @@ A magnifying layer that interpolates by random picking, without considering regi
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `zoomFuzzy()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_after.png) |
-| `zoomFuzzy()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/fuzzy_zoom_small_after.png) |
+| `zoomFuzzy()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/fuzzy_zoom_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/fuzzy_zoom_after.png) |
+| `zoomFuzzy()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/fuzzy_zoom_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/fuzzy_zoom_small_after.png) |
 
 ---
 
@@ -311,8 +311,8 @@ A magnifying layer that interpolates by taking the average of the input `float` 
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `zoomInterpF()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_after.png) |
-| `zoomInterpF()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/interpolate_zoom_small_after.png) |
+| `zoomInterpF()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/interpolate_zoom_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/interpolate_zoom_after.png) |
+| `zoomInterpF()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/interpolate_zoom_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/interpolate_zoom_small_after.png) |
 
 ---
 
@@ -324,8 +324,8 @@ A magnifying layer that interpolates by always taking the value at the coordinat
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `zoomCell()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_after.png) |
-| `zoomCell()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/cell_zoom_small_after.png) |
+| `zoomCell()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/cell_zoom_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/cell_zoom_after.png) |
+| `zoomCell()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/cell_zoom_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/cell_zoom_small_after.png) |
 
 ---
 
@@ -337,8 +337,8 @@ A transformer layer that magnifies four times (unlike `MagnifyingLayer`s) using 
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `zoomVoronoi()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_after.png) |
-| `zoomVoronoi()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/voronoi_zoom_small_after.png) |
+| `zoomVoronoi()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/voronoi_zoom_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/voronoi_zoom_after.png) |
+| `zoomVoronoi()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/voronoi_zoom_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/voronoi_zoom_small_after.png) |
 
 ---
 
@@ -377,8 +377,8 @@ A castle transformer layer that smooths region boundaries by changing the center
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `smooth()`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_after.png) |
-| `smooth()`, pixel size 1 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/smooth_small_after.png) |
+| `smooth()`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/smooth_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/smooth_after.png) |
+| `smooth()`, pixel size 1 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/smooth_small_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/smooth_small_after.png) |
 
 ---
 
@@ -392,7 +392,7 @@ A filter transformer layer that replaces specifically selected values with a sin
 Example:
 |     | Before | After |
 | --- | ------ | ----- |
-| `replace(GREEN, CYAN)`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_before.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_after.png) |
+| `replace(GREEN, CYAN)`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/replace_before.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/replace_after.png) |
 
 ---
 
@@ -444,6 +444,6 @@ A filter merger layer that replaces specifically selected values in one layer wi
 Example:
 |     | Before 1 | Before 2 | After |
 | --- | -------- | -------- | ----- |
-| `replace(GREEN, otherFactory)`, pixel size 8 | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_before1.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_before2.png) | ![](https://raw.githubusercontent.com/RedGalaxySW/Noise/master/exports/regions/replace_merge_after.png) |
+| `replace(GREEN, otherFactory)`, pixel size 8 | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/replace_merge_before1.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/replace_merge_before2.png) | ![](https://raw.githubusercontent.com/FoxSamu/PTG/master/exports/regions/replace_merge_after.png) |
 
 ---
